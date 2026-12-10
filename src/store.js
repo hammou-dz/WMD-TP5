@@ -6,9 +6,11 @@ import { api } from "./api";
 
 // Global state:
 // {
-//   products: { items, status: "idle" | "loading" | "succeeded" | "failed", error, saving, saveError },
-//   auth:     { token, user: { id, email }, status, error },
-//   cart:     [ { id: "<MongoDB _id>", qty } ]
+//   app:       { ready }  (true when the saved data is loaded)
+//   products:  { items, status: "idle" | "loading" | "succeeded" | "failed", error, saving, saveError },
+//   auth:      { token, user: { id, email }, status, error },
+//   cart:      [ { id: "<MongoDB _id>", qty } ]
+//   favorites: [ "<MongoDB _id>" ]
 // }
 
 const TOKEN_KEY = "gl_token";
@@ -27,12 +29,24 @@ function decodeToken(token) {
 
 // ---------- AUTH ----------
 
-// When the app starts: get the token saved on the phone (AsyncStorage = localStorage of the phone)
-export const restoreSession = createAsyncThunk("auth/restore", async () => {
-  const token = await AsyncStorage.getItem(TOKEN_KEY);
+const CART_KEY = "gl_cart";
+const FAVORITES_KEY = "gl_favorites";
+
+// When the app starts: read what is saved on the phone (AsyncStorage = localStorage of the phone):
+// the login token, the cart and the favorites
+export const restoreSession = createAsyncThunk("app/restore", async () => {
+  const [[, token], [, cart], [, favorites]] = await AsyncStorage.multiGet([TOKEN_KEY, CART_KEY, FAVORITES_KEY]);
   const user = token ? decodeToken(token) : null;
   if (token && !user) await AsyncStorage.removeItem(TOKEN_KEY);
-  return user ? { token, user } : null;
+  const parse = (text) => {
+    try {
+      const value = JSON.parse(text);
+      return Array.isArray(value) ? value : [];
+    } catch {
+      return [];
+    }
+  };
+  return { auth: user ? { token, user } : null, cart: parse(cart), favorites: parse(favorites) };
 });
 
 export const login = createAsyncThunk("auth/login", async (credentials, { rejectWithValue }) => {
@@ -71,9 +85,9 @@ const authSlice = createSlice({
   extraReducers: (builder) => {
     builder
       .addCase(restoreSession.fulfilled, (state, action) => {
-        if (action.payload) {
-          state.token = action.payload.token;
-          state.user = action.payload.user;
+        if (action.payload.auth) {
+          state.token = action.payload.auth.token;
+          state.user = action.payload.auth.user;
         }
       })
       .addCase(login.pending, (state) => {
@@ -204,10 +218,12 @@ const cartSlice = createSlice({
   name: "cart",
   initialState: [],
   reducers: {
+    // payload: a product id, or { id, qty } to add several at once
     addToCart(state, action) {
-      const found = state.find((item) => item.id === action.payload);
-      if (found) found.qty += 1;
-      else state.push({ id: action.payload, qty: 1 });
+      const { id, qty = 1 } = typeof action.payload === "string" ? { id: action.payload } : action.payload;
+      const found = state.find((item) => item.id === id);
+      if (found) found.qty += qty;
+      else state.push({ id, qty });
     },
     decreaseQty(state, action) {
       const found = state.find((item) => item.id === action.payload);
@@ -218,18 +234,73 @@ const cartSlice = createSlice({
     clearCart: () => [],
   },
   extraReducers: (builder) => {
-    builder.addCase(deleteProduct.fulfilled, (state, action) =>
-      state.filter((item) => item.id !== action.payload)
-    );
+    builder
+      .addCase(restoreSession.fulfilled, (state, action) => action.payload.cart)
+      .addCase(deleteProduct.fulfilled, (state, action) =>
+        state.filter((item) => item.id !== action.payload)
+      );
   },
 });
 
 export const { addToCart, decreaseQty, removeFromCart, clearCart } = cartSlice.actions;
 
+// ---------- FAVORITES (list of product ids) ----------
+
+const favoritesSlice = createSlice({
+  name: "favorites",
+  initialState: [],
+  reducers: {
+    toggleFavorite(state, action) {
+      if (state.includes(action.payload)) return state.filter((id) => id !== action.payload);
+      state.push(action.payload);
+    },
+  },
+  extraReducers: (builder) => {
+    builder
+      .addCase(restoreSession.fulfilled, (state, action) => action.payload.favorites)
+      .addCase(deleteProduct.fulfilled, (state, action) => state.filter((id) => id !== action.payload));
+  },
+});
+
+export const { toggleFavorite } = favoritesSlice.actions;
+
+// ---------- APP (is the saved data loaded?) ----------
+
+const appSlice = createSlice({
+  name: "app",
+  initialState: { ready: false },
+  reducers: {},
+  extraReducers: (builder) => {
+    builder.addCase(restoreSession.fulfilled, (state) => {
+      state.ready = true;
+    });
+    builder.addCase(restoreSession.rejected, (state) => {
+      state.ready = true;
+    });
+  },
+});
+
 export const store = configureStore({
   reducer: {
+    app: appSlice.reducer,
     products: productsSlice.reducer,
     auth: authSlice.reducer,
     cart: cartSlice.reducer,
+    favorites: favoritesSlice.reducer,
   },
+});
+
+// Save the cart and the favorites on the phone every time they change
+let saved = { cart: null, favorites: null };
+store.subscribe(() => {
+  const { app, cart, favorites } = store.getState();
+  if (!app.ready) return; // do not overwrite the saved data before it is loaded
+  if (cart !== saved.cart) {
+    saved.cart = cart;
+    AsyncStorage.setItem(CART_KEY, JSON.stringify(cart)).catch(() => {});
+  }
+  if (favorites !== saved.favorites) {
+    saved.favorites = favorites;
+    AsyncStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites)).catch(() => {});
+  }
 });

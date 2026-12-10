@@ -3,9 +3,10 @@
 **Student name:** HOUACHE Hammou
 
 ## Description
-Mobile version of the General Links e-commerce store (network and IT equipment), built with React Native and Expo
-for TD-TP 5. It reuses the same Node.js / Express REST API and MongoDB database as Labs 3 and 4
-(no new backend). Users can browse the products, open a product, manage a cart, register and log in.
+Mobile version of the General Links e-commerce store (network, power and IT equipment), built with
+React Native and Expo for TD-TP 5. It reuses the same Node.js / Express REST API and MongoDB database
+as Labs 3 and 4 (no new backend). Users can browse and search the products, open a product page,
+save favorites, manage a cart and send their order, register and log in.
 Logged-in users can also add, edit and delete products.
 
 ```
@@ -13,8 +14,9 @@ React Native app (Expo)  →  Express REST API (Lab 3/4)  →  MongoDB
 ```
 
 ## Technologies used
-React Native, Expo, JavaScript (ES6+), Redux Toolkit, React-Redux, React Navigation (native stack),
-AsyncStorage, Fetch API. Backend: Node.js, Express, MongoDB, Mongoose, JWT.
+React Native, Expo, JavaScript (ES6+), Redux Toolkit, React-Redux, React Navigation (bottom tabs +
+native stack), AsyncStorage, Fetch API, Expo vector icons, Expo linear gradient.
+Backend: Node.js, Express, MongoDB, Mongoose, JWT.
 
 ## API used
 The backend from Lab 4 (`general-links-fullstack tp4/backend`).
@@ -31,33 +33,53 @@ The backend from Lab 4 (`general-links-fullstack tp4/backend`).
 Protected requests send the header `Authorization: Bearer <token>`.
 
 ## Screens
-- **Products**: list of products from MongoDB (FlatList), category filter, pull to refresh,
-  Cart and Login / Logout buttons in the header, "+ Add product" when logged in.
-- **Product details**: image, price, stock, description, "Add to cart", Edit / Delete when logged in.
-- **Cart**: products in the cart, quantity + / -, remove, total, empty cart.
-- **Account**: login and registration form.
-- **Product form**: add or edit a product.
+The app has 5 tabs at the bottom: **Home, Shop, Favorites, Cart, Account**.
+
+- **Home**: header with search bar, promotion banner, categories, "New arrivals" and
+  "Best prices" carousels.
+- **Shop**: all the products in a 2-column grid, search, category filter, sort (newest, price).
+  Pull down to refresh.
+- **Product page**: large photo, category and stock badges, price, description, share button,
+  favorite button, quantity selector and "Add to cart", similar products.
+  Edit / Delete when logged in.
+- **Favorites**: products saved with the heart button.
+- **Cart**: photo, quantity + / -, remove, subtotal, delivery (free from 50 000 DA), total.
+  "Send my order" shares the order summary (WhatsApp, SMS, e-mail...).
+- **Account**: login / register, profile, statistics, store management (add product),
+  about page with the photo credits, logout.
+- **Product form**: add or edit a product, with image preview and input checks.
 
 ## Main features
 - Products loaded from the API, with a loading indicator and an error message with "Try again"
   if the server cannot be reached.
-- Product selection and navigation between screens (React Navigation).
+- Navigation with React Navigation (bottom tabs + stack), badges on the Cart and Favorites tabs.
 - Registration and login with JWT. The token is saved with AsyncStorage, so the user stays
   logged in when the app is reopened (until the token expires after 1 hour).
+- The cart and the favorites are also saved on the phone (AsyncStorage).
 - If the API answers 401 (expired token), the user is logged out.
 - Add / edit / delete products for logged-in users, with error messages from the API.
-- Cart managed with Redux (add, quantity, remove, total).
+- Global state with Redux Toolkit (products, auth, cart, favorites).
+- App icon and splash screen.
 
 ## Project structure
 ```
-App.js                      navigation + Redux Provider
+App.js                      Redux Provider + navigation (tabs and stack)
 src/api.js                  all HTTP requests to the API
-src/store.js                Redux store: products, auth, cart
-src/theme.js                colors and shared styles
-src/confirm.js              confirmation dialog before delete
-src/components/             AppButton, ProductItem, HeaderButtons
-src/screens/                Products, ProductDetails, Cart, Login, ProductForm
+src/store.js                Redux store: products, auth, cart, favorites
+src/theme.js                colors, shared styles, helpers (price, stock, icons)
+src/confirm.js              confirmation dialog
+src/components/             AppButton, ProductCard, CategoryChips, QuantityStepper, EmptyState
+src/screens/                Home, Shop, ProductDetails, Favorites, Cart, Account, Login,
+                            ProductForm, Credits
+src/data/credits.js         authors and licenses of the product photos
+product-images/             product photos (see product-images/README.md for the credits)
+scripts/add-products.js     adds the store products to the database through the API
 ```
+
+## Product photos
+The photos come from Wikimedia Commons (free licenses, credits in `product-images/README.md`
+and in the app: Account > About & photo credits). They are stored in this repository and the
+products use their GitHub links.
 
 ## Run the application
 
@@ -68,6 +90,12 @@ npm install
 npm run dev        # http://localhost:3000
 ```
 MongoDB must be configured in the backend `.env` (see the backend README).
+
+To fill the database with the store products, register an account (in the app or with the API),
+then run in this folder:
+```bash
+node scripts/add-products.js <email> <password>
+```
 
 ### 2. Start the mobile app on the Android emulator
 Requirements: Node.js and Android Studio with an Android Virtual Device (AVD).

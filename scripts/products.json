@@ -1,0 +1,162 @@
+[
+  {
+    "name": "Switch D-Link DES-1024D 24 ports",
+    "description": "Unmanaged 24-port 10/100 Mbps switch in a metal case. Plug and play, rack-mountable (19\"), ideal for offices and small networks.",
+    "price": 18500,
+    "category": "Network",
+    "stock": 20,
+    "imageUrl": "https://raw.githubusercontent.com/hammou-dz/WMD-TP5/main/product-images/switch-d-link-des-1024d-24-ports.jpg"
+  },
+  {
+    "name": "Cable FTP Cat 6A D-Link (500 m)",
+    "description": "Shielded F/UTP Cat 6A cable for 10 Gigabit networks. LSZH fire-resistant sheath, 500 m roll.",
+    "price": 95000,
+    "category": "Cables",
+    "stock": 8,
+    "imageUrl": "https://raw.githubusercontent.com/hammou-dz/WMD-TP5/main/product-images/cable-ftp-cat-6a-d-link-500-m.jpg"
+  },
+  {
+    "name": "Rack UPS 1 KVA Online",
+    "description": "Rack-mountable online (double conversion) UPS, 1000 VA. Protects servers and network equipment from power cuts.",
+    "price": 61800,
+    "category": "Power",
+    "stock": 12,
+    "imageUrl": "https://raw.githubusercontent.com/hammou-dz/WMD-TP5/main/product-images/rack-ups-1-kva-online.jpg"
+  },
+  {
+    "name": "Rack UPS 2 KVA Online",
+    "description": "Online double conversion UPS, 2000 VA, for server rooms and critical equipment. Rack or tower installation.",
+    "price": 98000,
+    "category": "Power",
+    "stock": 6,
+    "imageUrl": "https://raw.githubusercontent.com/hammou-dz/WMD-TP5/main/product-images/rack-ups-2-kva-online.jpg"
+  },
+  {
+    "name": "Powercom TCA 2000 VA Stabilizer",
+    "description": "Automatic voltage regulator, 2000 VA. Keeps the voltage stable to protect computers and electronic equipment.",
+    "price": 12500,
+    "category": "Power",
+    "stock": 25,
+    "imageUrl": "https://raw.githubusercontent.com/hammou-dz/WMD-TP5/main/product-images/powercom-tca-2000-va-stabilizer.jpg"
+  },
+  {
+    "name": "Patch cabinet 9U",
+    "description": "Wall-mounted 19\" network cabinet, 9U. Glass door with lock, cable entries, ready for switches and patch panels.",
+    "price": 24000,
+    "category": "Cabinets",
+    "stock": 10,
+    "imageUrl": "https://raw.githubusercontent.com/hammou-dz/WMD-TP5/main/product-images/patch-cabinet-9u.jpg"
+  },
+  {
+    "name": "Patch cabinet 42U",
+    "description": "Floor-standing 19\" server cabinet, 42U, for data centers and server rooms. Ventilated doors and removable side panels.",
+    "price": 145000,
+    "category": "Cabinets",
+    "stock": 3,
+    "imageUrl": "https://raw.githubusercontent.com/hammou-dz/WMD-TP5/main/product-images/patch-cabinet-42u.jpg"
+  },
+  {
+    "name": "Telephone patch panel 25 ports",
+    "description": "25-port RJ11 telephone patch panel (Duncom DCVPP25M) for structured cabling.",
+    "price": 4200,
+    "category": "Network",
+    "stock": 30,
+    "imageUrl": "https://raw.githubusercontent.com/hammou-dz/WMD-TP5/main/product-images/telephone-patch-panel-25-ports.jpg"
+  },
+  {
+    "name": "Telephone patch panel 50 ports",
+    "description": "50-port RJ11 telephone patch panel (D-Link NPP-5V1BLK501), 19\" rack-mountable.",
+    "price": 7800,
+    "category": "Network",
+    "stock": 18,
+    "imageUrl": "https://raw.githubusercontent.com/hammou-dz/WMD-TP5/main/product-images/telephone-patch-panel-50-ports.jpg"
+  },
+  {
+    "name": "DVR / NVR cabinet",
+    "description": "Secure lockable box for DVR and NVR video recorders. Protects the recorder and its cables.",
+    "price": 15500,
+    "category": "Cabinets",
+    "stock": 14,
+    "imageUrl": "https://raw.githubusercontent.com/hammou-dz/WMD-TP5/main/product-images/dvr-nvr-cabinet.jpg"
+  },
+  {
+    "name": "Managed switch 24 ports Gigabit",
+    "description": "Layer 2 managed switch with 24 Gigabit ports and 4 SFP slots. VLAN, QoS and web management.",
+    "price": 68000,
+    "category": "Network",
+    "stock": 7,
+    "imageUrl": "https://raw.githubusercontent.com/hammou-dz/WMD-TP5/main/product-images/managed-switch-24-ports-gigabit.jpg"
+  },
+  {
+    "name": "Wi-Fi 6 router AX5400",
+    "description": "Dual-band Wi-Fi 6 router up to 5400 Mbps, 4 Gigabit LAN ports, strong coverage for homes and offices.",
+    "price": 27500,
+    "category": "Wireless",
+    "stock": 11,
+    "imageUrl": "https://raw.githubusercontent.com/hammou-dz/WMD-TP5/main/product-images/wi-fi-6-router-ax5400.jpg"
+  },
+  {
+    "name": "Ceiling access point Wi-Fi 6",
+    "description": "Ceiling-mounted Wi-Fi 6 access point powered by PoE. Central management for multi-access-point networks.",
+    "price": 21000,
+    "category": "Wireless",
+    "stock": 15,
+    "imageUrl": "https://raw.githubusercontent.com/hammou-dz/WMD-TP5/main/product-images/ceiling-access-point-wi-fi-6.jpg"
+  },
+  {
+    "name": "RJ45 Cat6 connectors (100 pcs)",
+    "description": "Box of 100 RJ45 8P8C connectors for Cat6 cables, gold-plated contacts.",
+    "price": 1800,
+    "category": "Accessories",
+    "stock": 60,
+    "imageUrl": "https://raw.githubusercontent.com/hammou-dz/WMD-TP5/main/product-images/rj45-cat6-connectors-100-pcs.jpg"
+  },
+  {
+    "name": "RJ45 crimping tool",
+    "description": "Crimping tool for RJ45 and RJ11 connectors, with cable cutter and stripper.",
+    "price": 3200,
+    "category": "Accessories",
+    "stock": 40,
+    "imageUrl": "https://raw.githubusercontent.com/hammou-dz/WMD-TP5/main/product-images/rj45-crimping-tool.jpg"
+  },
+  {
+    "name": "Fiber patch cord LC-LC 3 m",
+    "description": "Single-mode duplex fiber optic patch cord, LC to LC connectors, 3 meters.",
+    "price": 1500,
+    "category": "Cables",
+    "stock": 50,
+    "imageUrl": "https://raw.githubusercontent.com/hammou-dz/WMD-TP5/main/product-images/fiber-patch-cord-lc-lc-3-m.jpg"
+  },
+  {
+    "name": "Network cable tester",
+    "description": "Tester for RJ45 and RJ11 cables: checks continuity and wiring order with LEDs. Remote unit included.",
+    "price": 2400,
+    "category": "Accessories",
+    "stock": 35,
+    "imageUrl": "https://raw.githubusercontent.com/hammou-dz/WMD-TP5/main/product-images/network-cable-tester.jpg"
+  },
+  {
+    "name": "Rack PDU 8 outlets",
+    "description": "19\" rack power distribution unit with 8 outlets and on/off switch, 1U.",
+    "price": 9500,
+    "category": "Power",
+    "stock": 20,
+    "imageUrl": "https://raw.githubusercontent.com/hammou-dz/WMD-TP5/main/product-images/rack-pdu-8-outlets.jpg"
+  },
+  {
+    "name": "Cat6 patch cable 2 m",
+    "description": "Cat6 U/UTP patch cable with RJ45 connectors, 2 meters.",
+    "price": 450,
+    "category": "Cables",
+    "stock": 120,
+    "imageUrl": "https://raw.githubusercontent.com/hammou-dz/WMD-TP5/main/product-images/cat6-patch-cable-2-m.jpg"
+  },
+  {
+    "name": "NVR 8 channels PoE",
+    "description": "8-channel network video recorder with 8 PoE ports for IP cameras. Supports up to 8 MP recording and remote viewing.",
+    "price": 32000,
+    "category": "Security",
+    "stock": 9,
+    "imageUrl": "https://raw.githubusercontent.com/hammou-dz/WMD-TP5/main/product-images/nvr-8-channels-poe.jpg"
+  }
+]
