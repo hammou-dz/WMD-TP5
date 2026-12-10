@@ -1,12 +1,12 @@
 import { View, Text, Image, Pressable, StyleSheet } from "react-native";
-import { colors, formatPrice } from "../theme";
+import { colors, formatPrice, imageUri } from "../theme";
 
 // One line of the product list. Tapping it opens the details screen.
 export default function ProductItem({ product, onPress }) {
   return (
     <Pressable onPress={onPress} style={({ pressed }) => [styles.card, pressed && { opacity: 0.85 }]}>
       {product.imageUrl ? (
-        <Image source={{ uri: product.imageUrl }} style={styles.image} />
+        <Image source={{ uri: imageUri(product.imageUrl) }} style={styles.image} />
       ) : (
         <View style={[styles.image, styles.noImage]}>
           <Text style={styles.noImageText}>{product.category?.[0] || "?"}</Text>

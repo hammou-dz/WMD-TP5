@@ -17,6 +17,10 @@ export const colors = {
 
 export const formatPrice = (price) => Number(price).toLocaleString("fr-DZ") + " DA";
 
+// placehold.co sends SVG images by default, which <Image> cannot show on Android: ask for PNG instead
+export const imageUri = (url) =>
+  /^https:\/\/placehold\.co\/\d+x\d+\?/.test(url) ? url.replace("?", ".png?") : url;
+
 export const common = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bg },
   center: { flex: 1, alignItems: "center", justifyContent: "center", padding: 24 },

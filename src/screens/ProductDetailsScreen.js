@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { addToCart, deleteProduct } from "../store";
 import AppButton from "../components/AppButton";
 import confirm from "../confirm";
-import { colors, common, formatPrice } from "../theme";
+import { colors, common, formatPrice, imageUri } from "../theme";
 
 export default function ProductDetailsScreen({ route, navigation }) {
   const dispatch = useDispatch();
@@ -29,7 +29,7 @@ export default function ProductDetailsScreen({ route, navigation }) {
 
   return (
     <ScrollView style={common.screen} contentContainerStyle={{ padding: 16 }}>
-      {product.imageUrl ? <Image source={{ uri: product.imageUrl }} style={styles.image} /> : null}
+      {product.imageUrl ? <Image source={{ uri: imageUri(product.imageUrl) }} style={styles.image} /> : null}
       <Text style={styles.category}>{product.category}</Text>
       <Text style={styles.name}>{product.name}</Text>
       <Text style={styles.price}>{formatPrice(product.price)}</Text>
