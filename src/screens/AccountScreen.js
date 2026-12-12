@@ -83,11 +83,11 @@ export default function AccountScreen({ navigation }) {
         </View>
       )}
 
-      <View style={styles.card}>
-        <Text style={styles.cardTitle}>App</Text>
-        <Row icon="information-circle-outline" label="About & photo credits" onPress={() => navigation.navigate("Credits")} />
-        {user && <Row icon="log-out-outline" label="Log out" color={colors.danger} onPress={signOut} />}
-      </View>
+      {user && (
+        <View style={styles.card}>
+          <Row icon="log-out-outline" label="Log out" color={colors.danger} onPress={signOut} />
+        </View>
+      )}
 
       <Text style={styles.version}>General Links · version 1.0.0</Text>
     </ScrollView>

@@ -45,8 +45,7 @@ The app has 5 tabs at the bottom: **Home, Shop, Favorites, Cart, Account**.
 - **Favorites**: products saved with the heart button.
 - **Cart**: photo, quantity + / -, remove, subtotal, delivery (free from 50 000 DA), total.
   "Send my order" shares the order summary (WhatsApp, SMS, e-mail...).
-- **Account**: login / register, profile, statistics, store management (add product),
-  about page with the photo credits, logout.
+- **Account**: login / register, profile, statistics, store management (add product), logout.
 - **Product form**: add or edit a product, with image preview and input checks.
 
 ## Main features
@@ -70,16 +69,14 @@ src/theme.js                colors, shared styles, helpers (price, stock, icons)
 src/confirm.js              confirmation dialog
 src/components/             AppButton, ProductCard, CategoryChips, QuantityStepper, EmptyState
 src/screens/                Home, Shop, ProductDetails, Favorites, Cart, Account, Login,
-                            ProductForm, Credits
-src/data/credits.js         authors and licenses of the product photos
+                            ProductForm
 product-images/             product photos (see product-images/README.md for the credits)
 scripts/add-products.js     adds the store products to the database through the API
 ```
 
 ## Product photos
-The photos come from Wikimedia Commons (free licenses, credits in `product-images/README.md`
-and in the app: Account > About & photo credits). They are stored in this repository and the
-products use their GitHub links.
+The photos come from Wikimedia Commons (free licenses, credits in `product-images/README.md`).
+They are stored in this repository and the products use their GitHub links.
 
 ## Run the application
 
